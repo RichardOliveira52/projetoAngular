@@ -1,0 +1,32 @@
+<h2>Lista de Produtos</h2>
+
+<table>
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Nome</th>
+      <th>Preço</th>
+      <th>Ações</th>
+    </tr>
+  </thead>
+  <tbody>
+    @for (product of products(); track product.id) {
+      <tr>
+        <td>{{ product.id }}</td>
+        <td>{{ product.name }}</td>
+        <td>{{ product.price | currency:'BRL' }}</td>
+        <td>
+          <button (click)="onEdit(product)">Editar</button>
+          <button (click)="onDelete(product.id)">Excluir</button>
+        </td>
+      </tr>
+    }
+  </tbody>
+</table>
+
+<hr>
+
+<app-product-form
+  [product]="selectedProduct"
+  (productSaved)="onSave()"
+></app-product-form>
